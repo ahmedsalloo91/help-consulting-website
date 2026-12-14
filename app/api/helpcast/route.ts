@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
   const ip = process.env.VERCEL ? request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() ?? "unknown" : "local";
   try {
     if (!allowAttempt(ip)) return NextResponse.json({ code: "limited" }, { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "3600" } });
-    const values: ApplicationValues = { full_name: data.full_name, company_name: data.company_name, position: data.position, industry: data.industry, phone: data.phone, email: data.email, introduction: data.introduction, consent: data.consent };
+    const values: ApplicationValues = { full_name: data.full_name, company_name: data.company_name, position: data.position, industry: data.industry, phone: data.phone, email: data.email, introduction: data.introduction, consent: data.consent, fee_accepted: data.fee_accepted };
     const result = await deliverOnce(data.submission_id, privateDigest(JSON.stringify(values)), () => sendApplicationEmail(values, data.submission_id, data.language));
     if (result === "conflict") return reply({ code: "invalid" }, 409);
     if (result === "busy") return reply({ code: "unavailable" }, 503);

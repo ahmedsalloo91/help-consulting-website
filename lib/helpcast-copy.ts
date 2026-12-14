@@ -70,5 +70,14 @@ export const helpcastArabic: Record<string, string> = {
   "Your application is emailed directly to info@consultations.help using our email provider. We do not keep an application database or a separate website copy. The email, including your consent, submission language and time, remains in the HELP mailbox and is handled by our email provider.": "يُرسل طلبك مباشرة إلى info@consultations.help عن طريق مزوّد البريد الإلكتروني. لا نحتفظ بقاعدة بيانات للطلبات أو بنسخة منفصلة على الموقع. تبقى الرسالة، بما فيها موافقتك ولغة التقديم ووقته، في بريد HELP ويعالجها مزوّد البريد الإلكتروني.",
   "Your text is sent as entered without automatic translation. Form drafts stay only in the current browser page. Temporary counters and digests help prevent spam and duplicate sends; they do not contain your application text. We do not log application contents.": "يُرسل نصك كما أدخلته دون ترجمة آلية. تبقى مسودة النموذج في صفحة المتصفح الحالية فقط. نستخدم عدّادات وبصمات رقمية مؤقتة للحد من الرسائل المزعجة والإرسال المكرر، ولا تحتوي على نص طلبك. لا نسجّل محتوى الطلبات في سجلات الموقع.",
   "For questions about your information or to request deletion, contact": "للاستفسار عن معلوماتك أو طلب حذفها، تواصل عبر",
-  "Back to application": "العودة إلى الطلب"
+  "Back to application": "العودة إلى الطلب",
+  "Participation fee": "رسوم المشاركة",
+  "IQD per episode": "دينار عراقي للحلقة",
+  "Guest episodes on HELPCAST have a participation fee. Do you agree to it before you apply?": "استضافة الضيوف في HELPCAST برسوم مشاركة. هل توافق عليها قبل ما تقدّم؟",
+  "Yes, I agree and want to apply": "نعم، أوافق وأريد أقدّم",
+  "No": "لا",
+  "Thank you for your interest in HELPCAST. Guest applications require agreeing to the participation fee.": "شكراً لاهتمامك بـ HELPCAST. التقديم على الاستضافة يتطلب الموافقة على رسوم المشاركة.",
+  "Participation fee accepted:": "تمت الموافقة على رسوم المشاركة:",
+  "Change": "تغيير",
+  "Please accept the participation fee to apply.": "يرجى الموافقة على رسوم المشاركة حتى تقدّم."
 };

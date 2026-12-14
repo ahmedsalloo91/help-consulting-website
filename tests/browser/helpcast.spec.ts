@@ -10,6 +10,11 @@ for (const width of [320, 390, 1440]) {
     await expect(page.getByRole("button", { name: "العربية", exact: true })).toBeVisible();
     await expect(page.getByRole("img", { name: "HELPCAST", exact: true })).toBeVisible();
     expect(await page.getByRole("img", { name: "HELPCAST", exact: true }).evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    await expect(page.locator("#full_name")).toHaveCount(0);
+    await page.getByRole("button", { name: "لا", exact: true }).click();
+    await expect(page.getByRole("status")).toContainText("التقديم على الاستضافة يتطلب الموافقة على رسوم المشاركة");
+    await expect(page.locator("#full_name")).toHaveCount(0);
+    await page.getByRole("button", { name: "نعم، أوافق وأريد أقدّم", exact: true }).click();
     await page.screenshot({ path: `outputs/helpcast-${width}-ar-form.png`, fullPage: true });
     await page.locator("#full_name").fill("  أحمد Hussein  ");
     await page.locator("#company_name").fill("شركة التجربة");
@@ -41,6 +46,7 @@ for (const width of [320, 390, 1440]) {
       expect(body.full_name).toBe("  أحمد Hussein  ");
       expect(body.phone).toBe("٠٧٨٠٢٤٥٤٢٤٧");
       expect(body.language).toBe("ar");
+      expect(body.fee_accepted).toBe(true);
       await route.fulfill({ status: 201, json: { ok: true } });
     });
     await page.getByRole("button", { name: "العربية", exact: true }).click();

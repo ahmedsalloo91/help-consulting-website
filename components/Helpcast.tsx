@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, CheckCircle2, LoaderCircle, Mic2 } from "lucide-react";
 import { T, useLanguage } from "@/components/LanguageProvider";
-import { ApplicationValues, blankApplication, FieldErrors, sectors, validateApplication } from "@/lib/helpcast-validation";
+import { ApplicationValues, blankApplication, FieldErrors, PARTICIPATION_FEE_IQD, sectors, validateApplication } from "@/lib/helpcast-validation";
 import { trackHelpcastLead } from "@/lib/meta-pixel";
 
 const topics = ["Strategy & business development", "Leadership & people", "Marketing, sales & growth", "Business environment & challenges", "Digital transformation", "Entrepreneurship"];
@@ -21,6 +21,7 @@ export function Helpcast() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [failure, setFailure] = useState("");
+  const [fee, setFee] = useState<"" | "yes" | "no">("");
   const pending = useRef(false);
   const submissionId = useRef<string | null>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -114,10 +115,21 @@ export function Helpcast() {
     <section id="apply" className="scroll-mt-28 border-t border-slate-200 bg-white py-12 sm:py-16">
       <div className="section-shell grid items-start gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
         <div><p className="eyebrow"><T>Guest application</T></p><h2 className="mt-4 text-3xl font-bold"><T>Bring your experience to HELPCAST.</T></h2><p className="mt-5 text-sm leading-7 text-graphite"><T>For founders, executives, entrepreneurs and business leaders. Required fields are marked with an asterisk.</T></p></div>
-        {state === "success" ? <div ref={success} tabIndex={-1} role="status" className="border-s-2 border-royal bg-skyline p-6 outline-none sm:p-8"><CheckCircle2 size={28} className="text-royal" aria-hidden /><h3 className="mt-4 text-xl font-bold"><T>Your application has been submitted successfully!</T></h3><p className="mt-4 leading-8 text-graphite"><T>Thank you for your interest in HELPCAST. Our team will review the applications and contact selected guests.</T></p></div> :
+        {state !== "success" && fee !== "yes" ? <div className="border border-slate-200 p-6 sm:p-8">
+            <p className="eyebrow"><T>Participation fee</T></p>
+            <p className="mt-3 text-2xl font-bold text-navy" dir="auto">{PARTICIPATION_FEE_IQD} <T>IQD per episode</T></p>
+            <p className="mt-3 text-sm leading-7 text-graphite"><T>Guest episodes on HELPCAST have a participation fee. Do you agree to it before you apply?</T></p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" className="btn-primary" onClick={() => { setFee("yes"); change("fee_accepted", true); }}><T>Yes, I agree and want to apply</T></button>
+              <button type="button" className="btn-secondary" aria-pressed={fee === "no"} onClick={() => { setFee("no"); change("fee_accepted", false); }}><T>No</T></button>
+            </div>
+            {fee === "no" && <p role="status" className="mt-6 border-s-2 border-royal bg-skyline p-4 text-sm leading-7"><T>Thank you for your interest in HELPCAST. Guest applications require agreeing to the participation fee.</T></p>}
+          </div> :
+        state === "success" ? <div ref={success} tabIndex={-1} role="status" className="border-s-2 border-royal bg-skyline p-6 outline-none sm:p-8"><CheckCircle2 size={28} className="text-royal" aria-hidden /><h3 className="mt-4 text-xl font-bold"><T>Your application has been submitted successfully!</T></h3><p className="mt-4 leading-8 text-graphite"><T>Thank you for your interest in HELPCAST. Our team will review the applications and contact selected guests.</T></p></div> :
           <form ref={form} onSubmit={submit} noValidate aria-busy={state === "submitting"}>
             <fieldset disabled={state === "submitting"} className="min-w-0 border-0 p-0">
               <legend className="sr-only"><T>Guest application</T></legend>
+              <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-s-2 border-royal bg-skyline px-4 py-3 text-sm"><CheckCircle2 size={16} className="text-royal" aria-hidden /><span><T>Participation fee accepted:</T> <bdi>{PARTICIPATION_FEE_IQD}</bdi> <T>IQD per episode</T></span><button type="button" className="text-royal underline underline-offset-4" onClick={() => { setFee(""); change("fee_accepted", false); }}><T>Change</T></button></p>
               <div className="grid gap-5 sm:grid-cols-2">
                 {textField("full_name", "Your full name", "name")}
                 {textField("company_name", "Your company or project", "organization")}
