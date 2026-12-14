@@ -17,6 +17,8 @@ async function setup(page: Page) {
   await page.goto("/helpcast");
 }
 async function fill(page: Page) {
+  const agree = page.getByRole("button", { name: /^(نعم، أوافق وأريد أقدّم|Yes, I agree and want to apply)$/ });
+  if (await agree.isVisible()) await agree.click();
   await page.locator("#full_name").fill("Test Applicant");
   await page.locator("#company_name").fill("Test Company");
   await page.locator("#position").fill("Founder");
@@ -35,6 +37,7 @@ test("consent, PageView, success-only Lead, retries and session deduplication", 
   await expect.poll(async () => (await events(page)).filter(e => e[2] === "PageView").length).toBe(1);
   expect((await events(page)).filter(e => e[0] === "init")).toEqual([["init", pixel]]);
   await page.getByRole("button", { name: "English", exact: true }).click();
+  await page.getByRole("button", { name: "Yes, I agree and want to apply", exact: true }).click();
   await page.getByRole("button", { name: "Submit Guest Application", exact: true }).click();
   expect((await events(page)).filter(e => e[2] === "Lead")).toEqual([]);
   await page.getByRole("button", { name: "العربية", exact: true }).click();
@@ -97,6 +100,7 @@ test("one PageView per route, not per language or hash change", async ({ page })
   await expect.poll(async () => (await events(page)).filter(e => e[2] === "PageView").length).toBe(1);
   await page.getByRole("button", { name: "English", exact: true }).click();
   await page.getByRole("link", { name: "Apply to be a guest", exact: true }).click();
+  await page.getByRole("button", { name: "Yes, I agree and want to apply", exact: true }).click();
   expect((await events(page)).filter(e => e[2] === "PageView")).toHaveLength(1);
   await page.getByRole("link", { name: "Privacy policy", exact: true }).evaluate((link: HTMLAnchorElement) => link.removeAttribute("target"));
   await page.getByRole("link", { name: "Privacy policy", exact: true }).click();

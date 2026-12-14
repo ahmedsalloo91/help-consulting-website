@@ -10,14 +10,14 @@ import { POST } from "../app/api/helpcast/route";
 
 const application: ApplicationValues = {
   full_name: "  أحمد حسين  ", company_name: "شركة النمو", position: "Founder", industry: "technology",
-  phone: "+964 780 245 4247", email: "", introduction: "تجربة عراقية.\nBuilding a company, one step at a time.", consent: true
+  phone: "+964 780 245 4247", email: "", introduction: "تجربة عراقية.\nBuilding a company, one step at a time.", consent: true, fee_accepted: true
 };
 
 test("validates both languages, optional email, phone formats and field limits", () => {
   assert.deepEqual(validateApplication(application), {});
   assert.deepEqual(validateApplication({ ...application, phone: "٠٧٨٠٢٤٥٤٢٤٧" }), {});
   assert.deepEqual(validateApplication({ ...application, phone: "+44 7700 900123" }), {});
-  for (const [key, value] of [["full_name", " "], ["company_name", 123], ["position", "x".repeat(201)], ["phone", "hello"], ["phone", "+0001234567"], ["email", "bad@"], ["industry", "invented"], ["introduction", "x".repeat(4001)], ["consent", false]]) {
+  for (const [key, value] of [["full_name", " "], ["company_name", 123], ["position", "x".repeat(201)], ["phone", "hello"], ["phone", "+0001234567"], ["email", "bad@"], ["industry", "invented"], ["introduction", "x".repeat(4001)], ["consent", false], ["fee_accepted", false], ["fee_accepted", "yes"]]) {
     assert.ok(validateApplication({ ...application, [key as string]: value })[key as keyof ApplicationValues], String(key));
   }
 });
@@ -30,6 +30,7 @@ test("sends exact text to fixed HELP inbox and requires SMTP recipient acceptanc
     assert.equal(message.from.address, HELPCAST_MAILBOX);
     assert.ok(message.text.includes(application.full_name));
     assert.ok(message.text.includes(application.introduction));
+    assert.ok(message.text.includes("1,500,000 IQD per episode"));
     assert.equal(message.messageId, `<helpcast-${id}@consultations.help>`);
     let sent = false;
     await sendApplicationEmail(application, id, language, { sendMail: async m => { sent = true; assert.equal(m.to, HELPCAST_MAILBOX); return { accepted: [HELPCAST_MAILBOX] }; } });

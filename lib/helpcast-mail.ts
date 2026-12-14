@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { ApplicationValues, sectors } from "@/lib/helpcast-validation";
+import { ApplicationValues, PARTICIPATION_FEE_IQD, sectors } from "@/lib/helpcast-validation";
 
 export const HELPCAST_MAILBOX = "info@consultations.help";
 
@@ -27,6 +27,7 @@ export function applicationEmail(values: ApplicationValues, submissionId: string
       "", "الهاتف / واتساب / Phone / WhatsApp:", values.phone,
       "", "البريد الإلكتروني / Email:", values.email,
       "", "عن الشركة والتجربة / Introduction:", values.introduction,
+      "", `رسوم المشاركة / Participation fee: accepted (${PARTICIPATION_FEE_IQD} IQD per episode)`,
       "", "تمت الموافقة على سياسة الخصوصية / Privacy consent: accepted (2026-11-10)"
     ].join("\n"),
     disableFileAccess: true,
