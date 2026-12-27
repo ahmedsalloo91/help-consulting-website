@@ -1,8 +1,8 @@
-import { Mail, MapPin, Phone, CalendarDays, Clock3, ExternalLink } from "lucide-react";
+import { Mail, MapPin, Phone, CalendarDays, Wallet, ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { T } from "@/components/LanguageProvider";
 import { BookingCalendar } from "@/components/BookingCalendar";
-import { bookingUrl } from "@/lib/booking";
+import { bookingUrl, zainCashNumber } from "@/lib/booking";
 
 export default function ContactPage() {
   return (
@@ -26,11 +26,26 @@ export default function ContactPage() {
             </div>
           </aside>
           <div id="booking" className="min-w-0">
-            <p className="eyebrow"><T>Book your 30-minute consultation</T></p>
+            <p className="eyebrow"><T>Book your one-hour consultation</T></p>
             <h2 className="mt-3 text-3xl font-bold"><T>Choose a day and time</T></h2>
-            <p className="mt-5 flex items-start gap-2 text-sm leading-7 text-graphite"><CalendarDays className="mt-1 shrink-0" size={18} aria-hidden /><T>Saturday–Thursday · 10:00 AM–7:00 PM · Baghdad time</T></p>
-            <p className="mt-2 flex items-start gap-2 text-sm leading-7 text-graphite"><Clock3 className="mt-1 shrink-0" size={18} aria-hidden /><T>Last appointment starts at 6:30 PM. Fridays are unavailable.</T></p>
-            <p className="my-5 text-sm leading-7 text-graphite"><T>Your appointment is confirmed after you complete the booking in Calendly. A Google Meet link will be included in your confirmation.</T></p>
+            <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-lg border border-slate-200 p-5">
+                <dt className="text-sm text-graphite"><T>Online · one hour</T></dt>
+                <dd className="mt-2 text-2xl font-bold text-navy"><T>200,000 IQD</T></dd>
+              </div>
+              <div className="rounded-lg border border-slate-200 p-5">
+                <dt className="text-sm text-graphite"><T>At your office in Baghdad · one hour</T></dt>
+                <dd className="mt-2 text-2xl font-bold text-navy"><T>300,000 IQD</T></dd>
+              </div>
+            </dl>
+            <div className="mt-5 flex items-start gap-3 rounded-lg bg-skyline p-5 text-navy">
+              <Wallet className="mt-1 shrink-0" size={20} aria-hidden />
+              <div>
+                <p className="font-semibold"><T>Pay by Zain Cash to</T> <bdi dir="ltr">{zainCashNumber}</bdi></p>
+                <p className="mt-1 text-sm leading-7"><T>Your appointment is confirmed only after we receive your payment.</T></p>
+              </div>
+            </div>
+            <p className="my-5 flex items-start gap-2 text-sm leading-7 text-graphite"><CalendarDays className="mt-1 shrink-0" size={18} aria-hidden /><T>Available times appear in the calendar, in Baghdad time.</T></p>
             <BookingCalendar />
             <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-5 gap-2"><T>Open booking calendar</T><ExternalLink size={17} aria-hidden /></a>
           </div>
